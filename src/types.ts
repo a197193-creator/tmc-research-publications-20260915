@@ -73,7 +73,12 @@ export interface ParticipantMaterial {
   contentSnippet: string[];
 }
 
-export interface ResearchSubProject {
+interface ResearchTranslation {
+  titleBm?: string;
+  descriptionBm?: string;
+}
+
+export interface ResearchSubProject extends ResearchTranslation {
   sourceRow: number;
   title: string;
   description?: string;
@@ -83,7 +88,8 @@ export interface ResearchSubProject {
   funding?: string;
 }
 
-export interface ResearchInitiativeItem {
+export interface ResearchInitiativeItem extends ResearchTranslation {
+  collaboratorsBm?: string;
   id: string;
   sourceRow: number;
   title: string;

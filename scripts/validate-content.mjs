@@ -16,6 +16,23 @@ const proceedings=publicationsList.filter(p=>p.doi.toLowerCase()==='10.17576/mh.
 assert.equal(proceedings.length,2);
 assert.equal(new Set(proceedings.map(p=>p.url)).size,2);
 assert.ok(proceedings.every(p=>p.citationNote&&p.url.includes('#page=')));
+const rows = researchProjectRegister.flatMap(p => [p, ...(p.subProjects || [])]);
+assert.deepEqual(rows.map(r => r.sourceRow), Array.from({length: 78}, (_,i) => i+2));
+for (const row of rows) {
+  assert.ok(row.titleBm && (!row.description || row.descriptionBm), 'Missing translation at row '+row.sourceRow);
+}
+assert.ok(researchProjectRegister.every(p => p.collaboratorsBm));
+assert.equal(rows[0].description, 'TMC baseline recruitment commenced in 2006 with the pilot study and continued until 2012, with subsequent recruitment undertaken for new research initiatives, including the CovGen project.');
+assert.match(rows[0].descriptionBm, /2006.*kajian rintis.*2012.*CovGen/);
+assert.deepEqual(rows.slice(6,9).map(r => r.title), [
+  'TMC Retina Study','TMC Body Composition Study Using DXA','TMC Mild Cognitive Impairment Study Using MoCA'
+]);
+for (const row of rows.slice(18,30)) {
+  assert.ok(row.title.startsWith('Microbiome Subcohort – '));
+  assert.ok(row.titleBm.startsWith('Subkohort Mikrobiom – '));
+}
+assert.equal(rows[17].title, '5,000-Paired Serum Seroprevalence');
+assert.match(rows[73].description, /seroprevalence/);
 const files=[];
 function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true}))entry.isDirectory()?walk(path.join(dir,entry.name)):files.push(path.join(dir,entry.name));}
 walk('src');
@@ -28,6 +45,6 @@ for(const file of files.filter(f=>/\.(tsx|ts)$/.test(f))) {
     referenced.add(asset);
   }
 }
-const report={checkedOn:'2026-10-13',projects:22,subprojects:56,sourcePublicationRows:69,distinctPublications:68,localAssets:referenced.size,result:'passed'};
-fs.writeFileSync('docs/content-checks-2026-10-13.json',JSON.stringify(report,null,2)+'\n');
+const report={checkedOn:new Date().toISOString().slice(0,10),projects:22,subprojects:56,sourcePublicationRows:69,distinctPublications:68,localAssets:referenced.size,result:'passed'};
+if (process.argv[2]) fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n');
 console.log(report);

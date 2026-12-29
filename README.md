@@ -3,7 +3,7 @@
 This is a React + Vite website. It is a static site: it does not need a Gemini API key or a back-end server to run.
 
 - Public site: https://tmc-research-publications-20260915.vercel.app/
-- Private source repository: https://github.com/a197193-creator/tmc-research-publications-20260915
+- Source repository: https://github.com/a197193-creator/tmc-research-publications-20260915
 - Technical UAT evidence: `docs/TMC-RESEARCH-UAT-2026-09-28.md`
 - Current closeout and pending approvals: `docs/RESEARCH-CLOSEOUT-2026-10-13.md`
 - WordPress package and dashboard editing guide: `wordpress/tmc-research-portal/README.md`
@@ -11,7 +11,7 @@ This is a React + Vite website. It is a static site: it does not need a Gemini A
 ## Run it in Visual Studio Code
 
 1. Install the current Node.js **LTS** release from [nodejs.org](https://nodejs.org/).
-2. Sign in to GitHub as `a197193-creator`, then clone the private repository:
+2. Sign in to GitHub as `a197193-creator`, then clone the repository:
 
    ```powershell
    git clone https://github.com/a197193-creator/tmc-research-publications-20260915.git
@@ -42,7 +42,7 @@ Then use the Network address displayed in the terminal (normally port `4173`).
 
 ## Publish updates
 
-Commit and push changes to the private GitHub repository. The repository is connected to the existing Vercel project, so pushes to the production branch publish to the public site after the Vercel build succeeds.
+Push a review branch and open a pull request before merging into the production branch. The repository is connected to the existing Vercel project, so pushes to the production branch publish to the public site after the Vercel build succeeds.
 
 ## Useful commands
 
@@ -52,6 +52,16 @@ npm run build    # create the publishable dist folder
 npm run preview  # test the production build locally/on your Wi-Fi
 npm run lint     # check TypeScript
 ```
+
+## 29 December 2026 research revisions
+
+The English register and Bahasa Melayu copy are joined by source row. Project cards, profiles and both search controls use the same records. Publication titles, identifiers and links retain the original register. Operational counts remain withheld in public builds.
+
+Run `npm ci`, `npm run lint`, `node --import tsx scripts/validate-content.mjs` and `npm run build`. To save a content report, pass a new JSON output path to the validation script. Historical evidence files stay unchanged. Build the WordPress release using the commands below. Version 1.1.0 includes both visible and hidden Vite manifests.
+
+For an existing installation, follow [the plugin guide](wordpress/tmc-research-portal/README.md). The bundled preview requires no import. Use the project revision preview for earlier CMS imports. The initial import alone skips existing records. Keep the prior folder and database backup until removal is approved.
+
+Run `tests/wordpress-blueprint.json` **only on disposable WordPress Playground**, with a copy of the packaged folder mounted at `/wordpress/wp-content/plugins/tmc-research-portal`. The blueprint publishes fixture posts and changes the test homepage. Its PHP step mirrors `tests/wordpress-fixture.php`.
 
 ## 13 October updates and WordPress preparation
 

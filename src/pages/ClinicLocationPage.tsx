@@ -31,7 +31,7 @@ export const ClinicLocationPage: React.FC<ClinicLocationPageProps> = ({
     },
     {
       image: portalAsset("/assets/visit-dexa.jpg"),
-      title: lang === 'en' ? 'DEXA Scan' : 'Imbasan DEXA',
+      title: lang === 'en' ? 'DXA Scan' : 'Imbasan DXA',
       description: lang === 'en' ? 'Assess body composition and bone mineral density where required.' : 'Nilai komposisi badan dan ketumpatan mineral tulang apabila diperlukan.',
     },
     {

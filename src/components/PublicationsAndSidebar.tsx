@@ -1,3 +1,4 @@
+import { researchLabel } from '../data/researchText';
 import React from 'react';
 import { Language, Publication, BulletinItem } from '../types';
 import { translations } from '../data/translations';
@@ -31,7 +32,7 @@ export const PublicationsAndSidebar: React.FC<PublicationsAndSidebarProps> = ({
           {/* LEFT COLUMN: FEATURED SCIENTIFIC PUBLICATIONS (8 cols) */}
           <div className="lg:col-span-8 space-y-10" id="publications">
             <div>
-              <span className="text-xs font-sans font-bold uppercase tracking-widest text-[#007bff]">
+              <span className="text-xs font-sans font-bold uppercase tracking-widest text-[#0056b3]">
                 {t.publicationsSection.tag}
               </span>
               <h2 className="font-serif text-3xl font-bold text-[#003366] mt-1">
@@ -46,10 +47,10 @@ export const PublicationsAndSidebar: React.FC<PublicationsAndSidebarProps> = ({
               <article key={publication.id} data-scroll-reveal className="rounded-lg border border-slate-200 border-l-4 border-l-[#007bff] bg-white p-6 shadow-xs hover-lift sm:p-8">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="rounded bg-[#003366] px-2.5 py-1 font-bold text-white">{publication.year}</span>
-                  <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 font-semibold text-[#0056b3]">{publication.category}</span>
+                  <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 font-semibold text-[#0056b3]">{researchLabel(publication.category, lang)}</span>
                 </div>
                 <h3 className="mt-4 font-serif text-xl font-bold leading-snug text-[#003366] sm:text-2xl">
-                  <button type="button" onClick={() => onSelectPublication(publication)} className="cursor-pointer text-left transition-colors hover:text-[#007bff]">
+                  <button type="button" onClick={() => onSelectPublication(publication)} className="cursor-pointer text-left transition-colors hover:text-[#003366]">
                     {publication.title}
                   </button>
                 </h3>
@@ -58,7 +59,7 @@ export const PublicationsAndSidebar: React.FC<PublicationsAndSidebarProps> = ({
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4">
                   <span className="text-xs text-slate-500"><strong>{publication.journal}</strong></span>
-                  <a href={publication.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#007bff] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0056b3]">
+                  <a href={publication.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#0062c7] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#0056b3]">
                     <span>{lang === 'en' ? 'Original article' : 'Artikel asal'}</span>
                     <span className="material-symbols-outlined text-base">open_in_new</span>
                   </a>
@@ -100,13 +101,13 @@ export const PublicationsAndSidebar: React.FC<PublicationsAndSidebarProps> = ({
             <div data-scroll-reveal className="bg-white rounded-lg p-6 border border-slate-200 shadow-xs transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-[#6EC1E4] hover:shadow-lg">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-5">
                 <h3 className="font-serif text-xl font-bold text-[#003366] flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#007bff]">campaign</span>
+                  <span className="material-symbols-outlined text-[#0056b3]">campaign</span>
                   <span>{t.sidebar.newsTitle}</span>
                 </h3>
                 <button
                   type="button"
                   onClick={onBrowseNews}
-                  className="text-xs font-sans font-bold text-[#007bff] hover:text-[#0056b3] hover:underline cursor-pointer"
+                  className="text-xs font-sans font-bold text-[#0056b3] hover:text-[#003366] hover:underline cursor-pointer"
                 >
                   {t.sidebar.viewAll}
                 </button>
@@ -126,7 +127,7 @@ export const PublicationsAndSidebar: React.FC<PublicationsAndSidebarProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectNews(news)}
-                          className="text-left group-hover:text-[#007bff] transition-colors cursor-pointer"
+                          className="text-left group-hover:text-[#003366] transition-colors cursor-pointer"
                         >
                           {news.title}
                         </button>

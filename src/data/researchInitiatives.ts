@@ -1,9 +1,10 @@
 import { ResearchInitiativeItem } from '../types';
+import { researchMalay } from './researchMalay';
 import { portalRecords } from '../utils/portalRuntime';
 
 const notListed = 'Not listed in the project index';
 
-export const researchProjectRegister: ResearchInitiativeItem[] = [
+const projects: ResearchInitiativeItem[] = [
   {
     id: 'proj-1',
     sourceRow: 2,
@@ -15,7 +16,7 @@ export const researchProjectRegister: ResearchInitiativeItem[] = [
     currentParticipants: '119,598',
     duration: '2006 – Ongoing',
     collaborators: 'More than 60 Malaysian researchers across UM, UPM, USM, UMS, UiTM and UniSZA; IKU–MOH; ACC, P3G and IHCC; Japan’s AMED; the University of Newcastle Australia; Oxford University; Dundee University; and institutional partners in serology, microbiome, GWAS, nutrition, infectious diseases and biomarker discovery.',
-    description: 'TMC baseline recruitment was conducted from 2008 to 2012, with subsequent recruitment undertaken for new research initiatives, including the CovGen project.',
+    description: 'TMC baseline recruitment commenced in 2006 with the pilot study and continued until 2012, with subsequent recruitment undertaken for new research initiatives, including the CovGen project.',
     funding: 'MOSTI/KPT',
     participantDataSource: 'Recruitment',
     subProjects: [
@@ -24,9 +25,9 @@ export const researchProjectRegister: ResearchInitiativeItem[] = [
       { sourceRow: 5, title: 'TMC Follow-Up Phases 3–4', description: 'Follow-up phases conducted from 2021 to 2025 that remain ongoing.', duration: '2021 – Ongoing', funding: 'KPT' },
       { sourceRow: 6, title: 'TMC Home Recruitment', description: 'Home-based recruitment component.', duration: '2019 – 2020', funding: 'KPT' },
       { sourceRow: 7, title: 'Health Diary Information Management System (HeDIMS)', description: 'A web-based system supporting participant follow-up through periodic telephone interviews. It records contact outcomes and updated health information, including medical conditions, treatment history, medication, hospitalisation, diagnoses, procedures and healthcare facilities attended.', duration: '2010 – Ongoing', funding: 'KPT' },
-      { sourceRow: 8, title: 'TMC Retina Scope', description: 'New retinal research scope linked to PRIME, chronic kidney disease, hypertension, hypercholesterolaemia and systemic lupus erythematosus studies.', duration: '2019 – Ongoing', currentParticipants: '820 (as at 30 Apr 2026)', funding: 'KPT' },
-      { sourceRow: 9, title: 'TMC DEXA Scope', description: 'New bone-density and DEXA research scope linked to the Oxford and sarcopenia studies.', duration: '2019 – Ongoing', funding: 'KPT' },
-      { sourceRow: 10, title: 'TMC MOCA Cognitive Scope', description: 'New cognitive research scope using the Montreal Cognitive Assessment for mild cognitive impairment.', duration: '2023 – Ongoing', currentParticipants: '6,025', funding: 'KPT' },
+      { sourceRow: 8, title: 'TMC Retina Study', description: 'The TMC Retina Study examines retinal images as part of PRIME and studies of chronic kidney disease, hypertension, hypercholesterolaemia and systemic lupus erythematosus.', duration: '2019 – Ongoing', currentParticipants: '820 (as at 30 Apr 2026)', funding: 'KPT' },
+      { sourceRow: 9, title: 'TMC Body Composition Study Using DXA', description: 'This study uses dual-energy X-ray absorptiometry (DXA) to assess body composition and bone mineral density in the Oxford and sarcopenia studies.', duration: '2019 – Ongoing', funding: 'KPT' },
+      { sourceRow: 10, title: 'TMC Mild Cognitive Impairment Study Using MoCA', description: 'This study uses the Montreal Cognitive Assessment (MoCA) to screen TMC participants for mild cognitive impairment.', duration: '2023 – Ongoing', currentParticipants: '6,025', funding: 'KPT' },
       { sourceRow: 11, title: 'Immunochemical Faecal Occult Blood Test (IFOBT)', description: 'An end-to-end colorectal cancer screening framework integrating risk stratification, kit distribution, laboratory processing, colonoscopy follow-up, histopathology, data management and biobank linkage.', duration: '2016 – Ongoing', targetedParticipants: 'See component projects', currentParticipants: '11,737' },
       { sourceRow: 12, title: 'IFOBT – TMC', description: 'Large-scale stool-based colorectal cancer screening within TMC, supported by APCS risk stratification and follow-up colonoscopy for positive cases.', duration: '2015 – Ongoing', currentParticipants: '6,884' },
       { sourceRow: 13, title: 'IFOBT – Community Intervention', description: 'Community colorectal cancer screening, colonoscopy follow-up and awareness activities across seven PPR communities in Bandar Tun Razak.', duration: '7 Jan 2021 – 30 Jun 2024', targetedParticipants: '583', currentParticipants: '583', funding: 'HiCOE/KPT' },
@@ -52,18 +53,18 @@ export const researchProjectRegister: ResearchInitiativeItem[] = [
     subProjects: [
       { sourceRow: 18, title: '3,000-Sample Microbiome Profiling', description: 'Shallow shotgun metagenomics on the NextSeq platform, integrated with TMC clinical data and analysed through COSMOSID.', targetedParticipants: '3,000', funding: 'KPT' },
       { sourceRow: 19, title: '5,000-Paired Serum Seroprevalence', description: 'A 51-pathogen multiplex antibody panel co-developed with Sengenics to study infection exposure and chronic disease risk.', targetedParticipants: '5,000', currentParticipants: '1,511', funding: 'KPT' },
-      { sourceRow: 20, title: 'Seroprevalence Subcohort – Autism Spectrum Disorder', currentParticipants: '149', funding: 'KPT' },
-      { sourceRow: 21, title: 'Seroprevalence Subcohort – Autoimmune Disease', description: 'Rheumatoid arthritis and SLE without nephritis.', currentParticipants: '51', funding: 'KPT' },
-      { sourceRow: 22, title: 'Seroprevalence Subcohort – Nephrology', description: 'SLE nephritis and other nephrology groups.', currentParticipants: '158', funding: 'KPT' },
-      { sourceRow: 23, title: 'Seroprevalence Subcohort – Colorectal Cancer', currentParticipants: '48', funding: 'KPT' },
-      { sourceRow: 24, title: 'Seroprevalence Subcohort – Polyp', currentParticipants: '13', funding: 'KPT' },
-      { sourceRow: 25, title: 'Seroprevalence Subcohort – Neurodegenerative Disease', description: 'Alzheimer’s disease and dementia.', currentParticipants: '15', funding: 'KPT' },
-      { sourceRow: 26, title: 'Seroprevalence Subcohort – Obesity', currentParticipants: '319', funding: 'KPT' },
-      { sourceRow: 27, title: 'Seroprevalence Subcohort – Obstetrics and Gynaecology', description: 'Pregnancy across the first, second and third trimesters and a non-pregnant comparison group.', currentParticipants: '273', funding: 'KPT' },
-      { sourceRow: 28, title: 'Seroprevalence Subcohort – Oral Microbiome', description: 'Participants with and without periodontitis.', currentParticipants: '188', funding: 'KPT' },
-      { sourceRow: 29, title: 'Seroprevalence Subcohort – NCD and Healthy Reference', currentParticipants: '144', funding: 'KPT' },
-      { sourceRow: 30, title: 'Seroprevalence Subcohort – Mild Cognitive Impairment', currentParticipants: '144', funding: 'KPT' },
-      { sourceRow: 31, title: 'Seroprevalence Subcohort – Healthy Children Controls', currentParticipants: '9', funding: 'KPT' },
+      { sourceRow: 20, title: 'Microbiome Subcohort – Autism Spectrum Disorder', currentParticipants: '149', funding: 'KPT' },
+      { sourceRow: 21, title: 'Microbiome Subcohort – Autoimmune Disease', description: 'Rheumatoid arthritis and SLE without nephritis.', currentParticipants: '51', funding: 'KPT' },
+      { sourceRow: 22, title: 'Microbiome Subcohort – Nephrology', description: 'SLE nephritis and other nephrology groups.', currentParticipants: '158', funding: 'KPT' },
+      { sourceRow: 23, title: 'Microbiome Subcohort – Colorectal Cancer', currentParticipants: '48', funding: 'KPT' },
+      { sourceRow: 24, title: 'Microbiome Subcohort – Polyp', currentParticipants: '13', funding: 'KPT' },
+      { sourceRow: 25, title: 'Microbiome Subcohort – Neurodegenerative Disease', description: 'Alzheimer’s disease and dementia.', currentParticipants: '15', funding: 'KPT' },
+      { sourceRow: 26, title: 'Microbiome Subcohort – Obesity', currentParticipants: '319', funding: 'KPT' },
+      { sourceRow: 27, title: 'Microbiome Subcohort – Obstetrics and Gynaecology', description: 'Pregnancy across the first, second and third trimesters and a non-pregnant comparison group.', currentParticipants: '273', funding: 'KPT' },
+      { sourceRow: 28, title: 'Microbiome Subcohort – Oral Microbiome', description: 'Participants with and without periodontitis.', currentParticipants: '188', funding: 'KPT' },
+      { sourceRow: 29, title: 'Microbiome Subcohort – NCD and Healthy Reference', currentParticipants: '144', funding: 'KPT' },
+      { sourceRow: 30, title: 'Microbiome Subcohort – Mild Cognitive Impairment', currentParticipants: '144', funding: 'KPT' },
+      { sourceRow: 31, title: 'Microbiome Subcohort – Healthy Children Controls', currentParticipants: '9', funding: 'KPT' },
     ],
   },
   {
@@ -134,7 +135,7 @@ export const researchProjectRegister: ResearchInitiativeItem[] = [
     currentParticipants: '5,498 DEXA; 105 MRI',
     duration: '2019 – 2023',
     collaborators: 'Four Malaysian researchers from UKM and four UK researchers from the University of Oxford.',
-    description: 'A Malaysia–UK study integrating clinical, molecular and high-resolution imaging data using DEXA and MRI from up to 6,000 TMC adults to investigate obesity and non-communicable diseases.',
+    description: 'A Malaysia–UK study integrating clinical, molecular and high-resolution imaging data using DXA and MRI from up to 6,000 TMC adults to investigate obesity and non-communicable diseases.',
     funding: 'MRC',
     participantDataSource: 'Recruitment',
   },
@@ -382,7 +383,7 @@ export const researchProjectRegister: ResearchInitiativeItem[] = [
     currentParticipants: notListed,
     duration: '20 Jan 2026 – Ongoing',
     collaborators: 'Department of Surgery, HCTM.',
-    description: 'A prospective collaboration between the Department of Surgery, HCTM and TMC–UMBI using serial DEXA assessments to evaluate body composition and bone mineral density in adults undergoing metabolic bariatric surgery. Scans are conducted at the MYCRO DEXA Laboratory under TMC procedures and approved ethical frameworks.',
+    description: 'A prospective collaboration between the Department of Surgery, HCTM and TMC–UMBI using serial DXA assessments to evaluate body composition and bone mineral density in adults undergoing metabolic bariatric surgery. Scans are conducted at the MYCRO DEXA Laboratory under TMC procedures and approved ethical frameworks.',
     funding: notListed,
     participantDataSource: notListed,
   },
@@ -402,5 +403,15 @@ export const researchProjectRegister: ResearchInitiativeItem[] = [
     participantDataSource: 'Database and biobank',
   },
 ];
+
+// Join translations by the stable register row, never by display order.
+export const researchProjectRegister: ResearchInitiativeItem[] = projects.map(project => ({
+  ...project,
+  ...researchMalay[project.sourceRow],
+  subProjects: project.subProjects?.map(component => ({
+    ...component,
+    ...researchMalay[component.sourceRow],
+  })),
+}));
 
 export const allResearchInitiatives = portalRecords('projects', researchProjectRegister);

@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({
   const t = translations[lang];
 
   return (
-    <footer className="bg-[#00274c] text-white pt-16 pb-12 border-t-4 border-[#007bff]">
+    <footer className="[&_a]:text-slate-200 [&_a:hover]:text-[#6EC1E4] bg-[#00274c] text-white pt-16 pb-12 border-t-4 border-[#007bff]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-blue-900/60 font-sans">
           {/* Col 1: About TMC */}

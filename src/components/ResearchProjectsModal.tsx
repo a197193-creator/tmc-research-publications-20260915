@@ -1,3 +1,4 @@
+import { matchesProject, projectText, researchLabel } from '../data/researchText';
 import React, { useState } from 'react';
 import { Language, ResearchInitiativeItem } from '../types';
 import { allResearchInitiatives } from '../data/researchInitiatives';
@@ -23,13 +24,7 @@ export const ResearchProjectsModal: React.FC<ResearchProjectsModalProps> = ({
 
   const filteredProjects = allResearchInitiatives.filter((project) => {
     const matchesCat = activeCategory === 'All' || project.category === activeCategory;
-    const matchesSearch =
-      project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.collaborators.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.funding.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.participantDataSource.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCat && matchesSearch;
+    return matchesCat && matchesProject(project, searchTerm.trim().toLowerCase());
   });
 
   return (
@@ -42,7 +37,7 @@ export const ResearchProjectsModal: React.FC<ResearchProjectsModalProps> = ({
               {lang === 'en' ? 'TMC Research Consortia Portfolio' : 'Portfolio Konsortium Penyelidikan TMC'}
             </span>
             <h3 className="font-serif text-2xl font-bold mt-0.5">
-              {lang === 'en' ? 'All Research Initiatives (18 Projects)' : 'Semua Inisiatif Penyelidikan (18 Projek)'}
+              {lang === 'en' ? `All Research Initiatives (${allResearchInitiatives.length} Projects)` : `Semua Inisiatif Penyelidikan (${allResearchInitiatives.length} Projek)`}
             </h3>
           </div>
           <button
@@ -70,7 +65,7 @@ export const ResearchProjectsModal: React.FC<ResearchProjectsModalProps> = ({
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
-                  {cat}
+                  {researchLabel(cat, lang)}
                 </button>
               ))}
             </div>
@@ -89,7 +84,8 @@ export const ResearchProjectsModal: React.FC<ResearchProjectsModalProps> = ({
 
           {/* Initiatives List */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            {filteredProjects.map((project: ResearchInitiativeItem) => {
+            {filteredProjects.map((record: ResearchInitiativeItem) => {
+              const project = projectText(record, lang);
               const isExpanded = expandedId === project.id;
               return (
                 <div
@@ -99,7 +95,7 @@ export const ResearchProjectsModal: React.FC<ResearchProjectsModalProps> = ({
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="px-2 py-0.5 rounded text-[10px] font-heading font-bold uppercase bg-[#0c2340]/10 text-[#0c2340]">
-                        {project.category}
+                        {researchLabel(project.category, lang)}
                       </span>
                       <span className="text-[11px] font-mono text-slate-500">{project.duration}</span>
                     </div>

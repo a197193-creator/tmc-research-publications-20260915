@@ -94,7 +94,7 @@ export const allResearchInitiatives: ResearchInitiativeItem[] = [
     currentParticipants: '119,598',
     duration: '2006 – Ongoing',
     collaborators: 'More than 60 Malaysian researchers across UM, UPM, USM, UMS, UiTM and UniSZA; IKU–MOH; ACC, P3G and IHCC; Japan’s AMED; the University of Newcastle Australia; Oxford University; Dundee University; and institutional partners in serology, microbiome, GWAS, nutrition, infectious diseases and biomarker discovery.',
-    description: 'TMC baseline recruitment was conducted from 2008 to 2012, with subsequent recruitment undertaken for new research initiatives, including the CovGen project.',
+    description: 'TMC baseline recruitment commenced in 2006 with the pilot study and continued until 2012, with subsequent recruitment undertaken for new research initiatives, including the CovGen project.',
     funding: 'MOSTI/KPT',
     participantDataSource: 'Recruitment'
   },

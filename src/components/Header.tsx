@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => onLanguageChange('bm')}
                 title="Bahasa Melayu (Malaysia)"
-                aria-label="Tukar ke Bahasa Melayu"
+                aria-label="BM – Tukar ke Bahasa Melayu"
                 aria-pressed={lang === 'bm'}
                 className={`inline-flex min-h-6 items-center gap-1 rounded-full px-1.5 text-[9px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EC1E4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#00274c] sm:px-2 sm:text-[10px] ${
                   lang === 'bm' ? 'bg-white text-[#00274c]' : 'text-slate-200 hover:bg-white/10 hover:text-white'
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => onLanguageChange('en')}
                 title="English (United Kingdom)"
-                aria-label="Switch to English"
+                aria-label="EN – Switch to English"
                 aria-pressed={lang === 'en'}
                 className={`inline-flex min-h-6 items-center gap-1 rounded-full px-1.5 text-[9px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EC1E4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#00274c] sm:px-2 sm:text-[10px] ${
                   lang === 'en' ? 'bg-white text-[#00274c]' : 'text-slate-200 hover:bg-white/10 hover:text-white'
@@ -161,7 +161,6 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          aria-label={lang === 'en' ? 'The Malaysian Cohort home' : 'Laman utama The Malaysian Cohort'}
           className="group flex min-w-0 items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007bff] focus-visible:ring-offset-4"
         >
           <img
@@ -169,6 +168,8 @@ export const Header: React.FC<HeaderProps> = ({
             alt=""
             className="h-12 w-[64px] shrink-0 object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none sm:h-14 sm:w-[74px]"
           />
+          <span className="sr-only md:hidden">The Malaysian Cohort</span>
+          <span className="sr-only">{lang === 'en' ? 'Home' : 'Laman utama'}</span>
           <span className="hidden min-w-0 border-l border-slate-200 pl-3 md:block lg:pl-4">
             <span className="block truncate font-serif text-lg font-bold leading-tight tracking-tight text-[#003366] transition-colors group-hover:text-[#007bff] lg:text-xl xl:text-2xl">
               The Malaysian Cohort
