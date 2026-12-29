@@ -1,3 +1,4 @@
+import { researchLabel } from '../data/researchText';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Language, Publication } from '../types';
 import { publicationsList, publicationRegister } from '../data/publications';
@@ -33,6 +34,8 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
         publication.authors,
         publication.journal,
         publication.category,
+        researchLabel(publication.category, 'bm'),
+        researchLabel(publication.articleType, 'bm'),
         publication.doi,
         publication.articleType,
         String(publication.year),
@@ -109,7 +112,7 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
 
       <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
         <aside className="flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-[#003366]">
-          <span className="material-symbols-outlined shrink-0 text-[#007bff]">info</span>
+          <span className="material-symbols-outlined shrink-0 text-[#0056b3]">info</span>
           <p>
             {lang === 'en'
               ? 'The complete register is shown below. Original-source links are provided; direct article uploads will be reviewed later according to each paper’s access status.'
@@ -160,7 +163,7 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
               </label>
               <select id="publication-category" value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)} className="min-h-11 w-full cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-hidden focus:border-[#007bff] focus:ring-2 focus:ring-blue-100">
                 <option value="All">{lang === 'en' ? 'All categories' : 'Semua kategori'}</option>
-                {categories.map((category) => <option key={category} value={category}>{category}</option>)}
+                {categories.map((category) => <option key={category} value={category}>{researchLabel(category, lang)}</option>)}
               </select>
             </div>
           </div>
@@ -168,7 +171,7 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm text-slate-600" aria-live="polite">
             <p>{lang === 'en' ? `Showing ${filteredPublications.length} of ${publicationsList.length} publications` : `Memaparkan ${filteredPublications.length} daripada ${publicationsList.length} penerbitan`}</p>
             {hasActiveFilters && (
-              <button type="button" onClick={clearFilters} className="min-h-11 cursor-pointer px-2 font-semibold text-[#007bff] hover:text-[#0056b3] hover:underline">
+              <button type="button" onClick={clearFilters} className="min-h-11 cursor-pointer px-2 font-semibold text-[#0056b3] hover:text-[#003366] hover:underline">
                 {lang === 'en' ? 'Clear search and filters' : 'Kosongkan carian dan penapis'}
               </button>
             )}
@@ -182,8 +185,8 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
                 <div className="min-w-0 flex-1">
                   <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
                     <span className="rounded bg-[#003366] px-2.5 py-1 font-bold text-white">{publication.year}</span>
-                    <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 font-semibold text-[#0056b3]">{publication.category}</span>
-                    {publication.publicationStatus && <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-600">{publication.publicationStatus}</span>}
+                    <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 font-semibold text-[#0056b3]">{researchLabel(publication.category, lang)}</span>
+                    {publication.publicationStatus && <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-600">{researchLabel(publication.publicationStatus, lang)}</span>}
                   </div>
 
                   <h2 className="font-serif text-xl font-bold leading-snug text-[#003366] sm:text-2xl">{publication.title}</h2>
@@ -193,7 +196,7 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
                   </p>
                   <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
                     <span><strong className="text-slate-700">{lang === 'en' ? 'Journal:' : 'Jurnal:'}</strong> {publication.journal}</span>
-                    {publication.articleType && <span><strong className="text-slate-700">{lang === 'en' ? 'Type:' : 'Jenis:'}</strong> {publication.articleType}</span>}
+                    {publication.articleType && <span><strong className="text-slate-700">{lang === 'en' ? 'Type:' : 'Jenis:'}</strong> {researchLabel(publication.articleType, lang)}</span>}
                     {publication.doi && <span className="break-all"><strong className="text-slate-700">DOI:</strong> {publication.doi}</span>}
                   </div>
                 </div>
@@ -203,7 +206,7 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${lang === 'en' ? 'Open original article for' : 'Buka artikel asal untuk'} ${publication.title}`}
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-md bg-[#007bff] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0056b3] focus:outline-hidden focus:ring-2 focus:ring-[#007bff] focus:ring-offset-2"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-md bg-[#0062c7] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0056b3] focus:outline-hidden focus:ring-2 focus:ring-[#007bff] focus:ring-offset-2"
                 >
                   <span>{lang === 'en' ? 'Original article' : 'Artikel asal'}</span>
                   <span className="material-symbols-outlined text-base">open_in_new</span>
@@ -218,7 +221,7 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
               <span className="material-symbols-outlined text-4xl text-slate-300">search_off</span>
               <h2 className="mt-3 font-serif text-xl font-bold text-[#003366]">{lang === 'en' ? 'No publications match these filters' : 'Tiada penerbitan sepadan dengan penapis ini'}</h2>
               <p className="mt-2 text-sm">{lang === 'en' ? 'Try another search term, year or category.' : 'Cuba istilah carian, tahun atau kategori lain.'}</p>
-              <button type="button" onClick={clearFilters} className="mt-5 min-h-11 cursor-pointer rounded-md bg-[#007bff] px-5 py-2 text-sm font-bold text-white hover:bg-[#0056b3]">
+              <button type="button" onClick={clearFilters} className="mt-5 min-h-11 cursor-pointer rounded-md bg-[#0062c7] px-5 py-2 text-sm font-bold text-white hover:bg-[#0056b3]">
                 {lang === 'en' ? 'Show all publications' : 'Paparkan semua penerbitan'}
               </button>
             </div>
@@ -227,7 +230,7 @@ export const PublicationsPage: React.FC<PublicationsPageProps> = ({ lang, onBack
 
         <p className="mt-8 text-center text-xs text-slate-500">
           {lang === 'en' ? 'Publication register source:' : 'Sumber daftar penerbitan:'}{' '}
-          <a href="https://www.ukm.my/mycohort/ms/penyelidikan-kami/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#007bff] hover:underline">
+          <a href="https://www.ukm.my/mycohort/ms/penyelidikan-kami/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0056b3] hover:underline">
             The Malaysian Cohort, UKM
           </a>
         </p>

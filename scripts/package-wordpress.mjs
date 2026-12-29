@@ -11,12 +11,14 @@ if (!build.startsWith(root+path.sep)) throw new Error('Build must stay inside th
 execFileSync(process.execPath,['node_modules/vite/bin/vite.js','build','--outDir',build],{
   stdio:'inherit', env:{...process.env,TMC_BASE_PATH:'./'}
 });
+// Some WordPress file managers skip dot folders during extraction.
+fs.copyFileSync(path.join(build,'.vite/manifest.json'),path.join(build,'manifest.json'));
 function publicProject(record) {
   const {currentParticipants,samplesCount,...safe}=record;
   if (safe.subProjects) safe.subProjects=safe.subProjects.map(publicProject);
   return safe;
 }
 fs.writeFileSync(path.join(plugin,'seed.json'),JSON.stringify({
-  checkedOn:'2026-10-13', projects:researchProjectRegister.map(publicProject),publications:publicationsList
+  checkedOn:'2026-12-29', projects:researchProjectRegister.map(publicProject),publications:publicationsList
 },null,2)+'\n');
 console.log('WordPress package build: 22 projects, 56 components, 68 distinct publications. Import creates drafts.');

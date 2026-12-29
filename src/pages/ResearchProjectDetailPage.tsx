@@ -1,3 +1,4 @@
+import { projectText, researchLabel } from '../data/researchText';
 import React from 'react';
 import { Language, ResearchInitiativeItem } from '../types';
 import { getResearchVisual } from '../data/researchVisuals';
@@ -10,11 +11,14 @@ interface ResearchProjectDetailPageProps {
 }
 
 export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps> = ({
-  project,
+  project: record,
   lang,
   onBack,
   onNavigateResearch,
 }) => {
+  const project = projectText(record, lang);
+  const category = researchLabel(project.category, lang);
+  const status = researchLabel(project.status, lang);
   const visual = getResearchVisual(project.category, project.id);
   const isCompleted = project.status === 'Completed';
 
@@ -22,7 +26,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
     <div className="bg-[#f8f9fa] min-h-screen pb-20 font-sans">
       <div className="bg-[#00274c] text-white py-4 border-b border-blue-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs min-w-0">
+          <nav aria-label={lang === 'en' ? 'Breadcrumb' : 'Jejak navigasi'} className="flex items-center gap-2 text-xs min-w-0">
             <button
               type="button"
               onClick={onNavigateResearch}
@@ -48,8 +52,8 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
       <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-8">
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded bg-[#007bff] text-white text-xs font-bold uppercase tracking-wider">
-              {project.category}
+            <span className="px-3 py-1 rounded bg-[#0056b3] text-white text-xs font-bold uppercase tracking-wider">
+              {category}
             </span>
             <span
               className={`px-3 py-1 rounded text-xs font-bold font-mono border ${
@@ -58,7 +62,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
                   : 'bg-emerald-50 text-emerald-700 border-emerald-200'
               }`}
             >
-              {project.status}
+              {status}
             </span>
           </div>
 
@@ -74,23 +78,23 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
         <figure className="rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white">
           <img
             src={visual.image}
-            alt={visual.imageAlt}
+            alt={visual.imageAlt[lang]}
             className="w-full h-72 sm:h-[28rem] object-cover"
           />
           <figcaption className="p-3 bg-slate-900 text-slate-300 text-xs flex flex-wrap items-center justify-between gap-2">
             <span>
               {visual.imageCaption?.[lang] ??
                 (lang === 'en'
-                  ? `TMC facility image supporting ${project.category.toLowerCase()} research`
-                  : `Imej fasiliti TMC yang menyokong penyelidikan ${project.category.toLowerCase()}`)}
+                  ? `TMC facility image supporting ${category.toLowerCase()} research`
+                  : `Imej fasiliti TMC yang menyokong penyelidikan ${category.toLowerCase()}`)}
             </span>
             <span className="text-[#6EC1E4] font-mono">The Malaysian Cohort</span>
           </figcaption>
         </figure>
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Project facts">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label={lang === 'en' ? 'Project facts' : 'Maklumat projek'}>
           {[
-            [lang === 'en' ? 'Project status' : 'Status projek', project.status, 'task_alt'],
+            [lang === 'en' ? 'Project status' : 'Status projek', status, 'task_alt'],
             [lang === 'en' ? 'Project period' : 'Tempoh projek', project.duration, 'calendar_month'],
             [lang === 'en' ? 'Target participants' : 'Sasaran peserta', project.targetedParticipants, 'groups'],
             [
@@ -100,8 +104,8 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
             ],
           ].map(([label, value, icon]) => (
             <div key={label} className="bg-white rounded-lg p-4 border border-slate-200 shadow-xs">
-              <span className="material-symbols-outlined text-[#007bff] text-xl">{icon}</span>
-              <span className="block mt-2 text-xs uppercase tracking-wider font-bold text-slate-500">{label}</span>
+              <span className="material-symbols-outlined text-[#0056b3] text-xl">{icon}</span>
+              <span className="block mt-2 text-xs uppercase tracking-wider font-bold text-slate-600">{label}</span>
               <strong className="block mt-1 text-sm text-[#003366] leading-snug">{value}</strong>
             </div>
           ))}
@@ -132,13 +136,13 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
                 {project.subProjects.map((subProject) => (
                   <article
                     key={subProject.sourceRow}
-                    className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2"
+                    className="min-w-0 [overflow-wrap:anywhere] rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="font-serif text-base font-bold text-[#003366] leading-snug">
                         {subProject.title}
                       </h3>
-                      <span className="shrink-0 text-[11px] font-mono text-slate-500">
+                      <span className="shrink-0 text-[11px] font-mono text-slate-600">
                         {lang === 'en' ? `Row ${subProject.sourceRow}` : `Baris ${subProject.sourceRow}`}
                       </span>
                     </div>
@@ -148,7 +152,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
                     <dl className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs">
                       {subProject.duration && (
                         <div>
-                          <dt className="font-bold uppercase tracking-wider text-slate-500">
+                          <dt className="font-bold uppercase tracking-wider text-slate-600">
                             {lang === 'en' ? 'Period' : 'Tempoh'}
                           </dt>
                           <dd className="mt-0.5 text-slate-700">{subProject.duration}</dd>
@@ -156,7 +160,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
                       )}
                       {subProject.targetedParticipants && (
                         <div>
-                          <dt className="font-bold uppercase tracking-wider text-slate-500">
+                          <dt className="font-bold uppercase tracking-wider text-slate-600">
                             {lang === 'en' ? 'Target' : 'Sasaran'}
                           </dt>
                           <dd className="mt-0.5 text-slate-700">{subProject.targetedParticipants}</dd>
@@ -164,7 +168,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
                       )}
                       {subProject.currentParticipants && (
                         <div>
-                          <dt className="font-bold uppercase tracking-wider text-slate-500">
+                          <dt className="font-bold uppercase tracking-wider text-slate-600">
                             {lang === 'en' ? 'Current' : 'Semasa'}
                           </dt>
                           <dd className="mt-0.5 text-slate-700">
@@ -174,7 +178,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
                       )}
                       {subProject.funding && (
                         <div>
-                          <dt className="font-bold uppercase tracking-wider text-slate-500">
+                          <dt className="font-bold uppercase tracking-wider text-slate-600">
                             {lang === 'en' ? 'Funding' : 'Dana'}
                           </dt>
                           <dd className="mt-0.5 text-slate-700">{subProject.funding}</dd>
@@ -194,7 +198,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
             <p>
               {lang === 'en'
                 ? `The collaborators recorded for this project are ${project.collaborators.replace(/[.]+$/, '')}.`
-                : `Kolaborator yang direkodkan untuk projek ini ialah ${project.collaborators}.`}
+                : `${project.collaborators.replace(/[.]+$/, "")}.`}
             </p>
           </section>
 
@@ -204,13 +208,13 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
             </h2>
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-lg bg-slate-50 border border-slate-200 p-4">
-                <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-slate-600">
                   {lang === 'en' ? 'Funding' : 'Dana'}
                 </dt>
                 <dd className="mt-1 text-[#003366] font-semibold">{project.funding}</dd>
               </div>
               <div className="rounded-lg bg-slate-50 border border-slate-200 p-4">
-                <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-slate-600">
                   {lang === 'en' ? 'Participant data source' : 'Sumber data peserta'}
                 </dt>
                 <dd className="mt-1 text-[#003366] font-semibold">{project.participantDataSource}</dd>
@@ -221,7 +225,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
                 href={project.referenceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#007bff] hover:text-[#0056b3]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0056b3] hover:text-[#003366]"
               >
                 <span>{lang === 'en' ? 'Open reference page' : 'Buka halaman rujukan'}</span>
                 <span className="material-symbols-outlined text-base">open_in_new</span>
@@ -251,7 +255,7 @@ export const ResearchProjectDetailPage: React.FC<ResearchProjectDetailPageProps>
           <button
             type="button"
             onClick={onNavigateResearch}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#007bff] hover:bg-[#0069d9] text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#0062c7] hover:bg-[#0069d9] text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer"
           >
             <span>{lang === 'en' ? 'Browse All Research Projects' : 'Lihat Semua Projek Penyelidikan'}</span>
             <span className="material-symbols-outlined text-sm">arrow_forward</span>

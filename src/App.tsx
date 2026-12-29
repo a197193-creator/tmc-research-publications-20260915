@@ -11,6 +11,7 @@ import {
   researchBulletinNews,
   participantMaterialsList,
 } from './data/portalData';
+import { projectText } from './data/researchText';
 import { allResearchInitiatives, researchProjectRegister } from './data/researchInitiatives';
 
 // Core Layout & Splash Screen
@@ -131,7 +132,7 @@ export default function App() {
       publications: { en: 'Scientific Publications', bm: 'Penerbitan Saintifik' },
       portal: { en: 'Participant Support', bm: 'Sokongan Peserta' },
       news: { en: 'Research News', bm: 'Berita Penyelidikan' },
-      'research-detail': { en: selectedResearchProject.title, bm: selectedResearchProject.title },
+      'research-detail': { en: selectedResearchProject.title, bm: projectText(selectedResearchProject, 'bm').title },
       'news-detail': { en: selectedNews?.title ?? 'Research News', bm: selectedNews?.title ?? 'Berita Penyelidikan' },
       clinic: { en: 'Clinic and Location', bm: 'Klinik dan Lokasi' },
       legal: { en: 'Governance and Ethics', bm: 'Tadbir Urus dan Etika' },
@@ -143,7 +144,7 @@ export default function App() {
     if (!showSplash) {
       window.requestAnimationFrame(() => mainContentRef.current?.focus({ preventScroll: true }));
     }
-  }, [currentPage, lang, selectedMaterial.title, selectedNews?.title, selectedResearchProject.title, showSplash]);
+  }, [currentPage, lang, selectedMaterial.title, selectedNews?.title, selectedResearchProject, showSplash]);
 
   // Reveal marked cards as they enter the viewport. A mutation observer keeps
   // the effect working for cards rendered after navigation or filtering.
@@ -213,7 +214,7 @@ export default function App() {
   const transitionToPage = useCallback((targetPage: PageType, payload?: any) => {
     // Store payload if provided
     if (targetPage === 'research-detail' && payload) {
-      setSelectedResearchProject(payload);
+      setSelectedResearchProject(allResearchInitiatives.find(item => item.id === payload.id) ?? payload);
     } else if (targetPage === 'news-detail' && payload) {
       setSelectedNews(payload);
     } else if (targetPage === 'document' && payload) {
@@ -305,7 +306,7 @@ export default function App() {
     );
 
     if (initialState.payload) {
-      if (initialState.page === 'research-detail') setSelectedResearchProject(initialState.payload);
+      if (initialState.page === 'research-detail') setSelectedResearchProject(getResearchProjectFromHash() ?? initialState.payload);
       else if (initialState.page === 'news-detail') setSelectedNews(initialState.payload);
       else if (initialState.page === 'document') setSelectedMaterial(initialState.payload);
       else if (initialState.page === 'publications') setSelectedPublication(initialState.payload);
@@ -507,7 +508,10 @@ export default function App() {
       {/* 5. Global Search Modal */}
       <SearchModal
         isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
+        onClose={() => {
+          setIsSearchOpen(false);
+          document.getElementById('header-search-btn')?.focus();
+        }}
         lang={lang}
         onSelectResearch={(project) => {
           setIsSearchOpen(false);

@@ -1,3 +1,4 @@
+import { matchesProject, matchingComponent, projectText, researchLabel } from '../data/researchText';
 import React, { useState } from 'react';
 import { Language, ResearchInitiativeItem } from '../types';
 import { allResearchInitiatives } from '../data/researchInitiatives';
@@ -7,16 +8,6 @@ interface ResearchProjectsPageProps {
   onBack: () => void;
   onSelectInitiative: (project: ResearchInitiativeItem) => void;
 }
-
-const categoryLabels: Record<string, string> = {
-  All: 'Semua',
-  'Cohort Infrastructure': 'Infrastruktur Kohort',
-  'Infection & Microbiome': 'Jangkitan & Mikrobiom',
-  Genomics: 'Genomik',
-  Cardiometabolic: 'Kardiometabolik',
-  'Imaging & Biomarkers': 'Pengimejan & Penanda Biologi',
-  'Lifestyle & Nutrition': 'Gaya Hidup & Pemakanan',
-};
 
 export const ResearchProjectsPage: React.FC<ResearchProjectsPageProps> = ({
   lang,
@@ -32,18 +23,7 @@ export const ResearchProjectsPage: React.FC<ResearchProjectsPageProps> = ({
 
   const filteredInitiatives = allResearchInitiatives.filter((item) => {
     const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
-    const matchesSearch = normalizedQuery.length === 0 ||
-      item.title.toLowerCase().includes(normalizedQuery) ||
-      item.collaborators.toLowerCase().includes(normalizedQuery) ||
-      item.description.toLowerCase().includes(normalizedQuery) ||
-      item.funding.toLowerCase().includes(normalizedQuery) ||
-      item.participantDataSource.toLowerCase().includes(normalizedQuery) ||
-      item.subProjects?.some(
-        (subProject) =>
-          subProject.title.toLowerCase().includes(normalizedQuery) ||
-          subProject.description?.toLowerCase().includes(normalizedQuery)
-      );
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesProject(item, normalizedQuery);
   });
 
   const clearFilters = () => {
@@ -56,7 +36,7 @@ export const ResearchProjectsPage: React.FC<ResearchProjectsPageProps> = ({
       {/* BREADCRUMB */}
       <div className="bg-[#00274c] text-white py-4 border-b border-blue-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs">
+          <nav aria-label={lang === 'en' ? 'Breadcrumb' : 'Jejak navigasi'} className="flex items-center gap-2 text-xs">
             <button
               type="button"
               onClick={onBack}
@@ -113,11 +93,11 @@ export const ResearchProjectsPage: React.FC<ResearchProjectsPageProps> = ({
                 aria-pressed={selectedCategory === cat}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#007bff] text-white shadow-xs'
+                    ? 'bg-[#0056b3] text-white shadow-xs'
                     : 'bg-slate-100 text-[#54595F] hover:bg-slate-200'
                 }`}
               >
-                {lang === 'en' ? cat : (categoryLabels[cat] ?? cat)}
+                {researchLabel(cat, lang)}
               </button>
             ))}
           </div>
@@ -161,7 +141,7 @@ export const ResearchProjectsPage: React.FC<ResearchProjectsPageProps> = ({
             <button
               type="button"
               onClick={clearFilters}
-              className="font-semibold text-[#007bff] hover:text-[#0056b3] hover:underline cursor-pointer"
+              className="font-semibold text-[#0056b3] hover:text-[#003366] hover:underline cursor-pointer"
             >
               {lang === 'en' ? 'Clear search and filters' : 'Kosongkan carian dan penapis'}
             </button>
@@ -170,81 +150,97 @@ export const ResearchProjectsPage: React.FC<ResearchProjectsPageProps> = ({
 
         {/* INITIATIVES GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          {filteredInitiatives.map((item) => (
-            <article
-              key={item.id}
-              data-scroll-reveal
-              role="link"
-              tabIndex={0}
-              aria-label={`${lang === 'en' ? 'Open project profile' : 'Buka profil projek'}: ${item.title}`}
-              onClick={() => onSelectInitiative(item)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  onSelectInitiative(item);
-                }
-              }}
-              className="bg-white rounded-lg p-6 border border-slate-200 shadow-xs hover:border-[#007bff]/60 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#007bff] focus:ring-offset-2 transition-all duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-between space-y-4 cursor-pointer group"
-            >
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-blue-50 text-[#007bff] border border-blue-200">
-                    {lang === 'en' ? item.category : (categoryLabels[item.category] ?? item.category)}
-                  </span>
-                  <span className={`text-xs font-mono px-2 py-0.5 rounded border font-semibold ${
-                    item.status === 'Completed'
-                      ? 'text-slate-700 bg-slate-100 border-slate-300'
-                      : 'text-emerald-700 bg-emerald-50 border-emerald-200'
-                  }`}>
+          {filteredInitiatives.map((record) => {
+            const item = projectText(record, lang);
+            const match = matchingComponent(record, normalizedQuery);
+            return (
+              <article
+                key={item.id}
+                data-scroll-reveal
+                className="relative bg-white rounded-lg p-6 border border-slate-200 shadow-xs hover:border-[#007bff]/60 hover:shadow-lg focus-within:ring-2 focus-within:ring-[#007bff] focus-within:ring-offset-2 transition-all duration-300 motion-safe:hover:-translate-y-1 flex flex-col justify-between space-y-4 cursor-pointer group"
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-blue-50 text-[#0056b3] border border-blue-200">
+                      {researchLabel(item.category, lang)}
+                    </span>
+                    <span className={`text-xs font-mono px-2 py-0.5 rounded border font-semibold ${
+                      item.status === 'Completed'
+                        ? 'text-slate-700 bg-slate-100 border-slate-300'
+                        : 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                    }`}>
+                      {lang === 'en'
+                        ? item.status
+                        : (item.status === 'Completed' ? 'Selesai' : 'Sedang berjalan')}
+                    </span>
+                  </div>
+
+                  <h2 className="font-serif text-xl font-bold text-[#003366] leading-snug">
+                    <a
+                      href={`#research-detail/${item.id}`}
+                      className="text-inherit after:absolute after:inset-0"
+                      onClick={(event) => {
+                        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                        event.preventDefault();
+                        onSelectInitiative(record);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === ' ') {
+                          event.preventDefault();
+                          onSelectInitiative(record);
+                        }
+                      }}
+                    >
+                      {item.title}
+                    </a>
+                  </h2>
+
+                  <p className="text-sm text-[#54595F] leading-relaxed">
+                    {item.description}
+                  </p>
+
+                  {match && (
+                    <p className="text-sm font-semibold text-[#003366]">
+                      {lang === 'bm' ? match.titleBm || match.title : match.title}
+                    </p>
+                  )}
+
+                  <div className="bg-slate-50 p-3 rounded text-xs space-y-1.5 border border-slate-100">
+                    <div className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-sm text-[#0056b3]">person</span>
+                      <span className="text-slate-600">{lang === 'en' ? 'Collaborators:' : 'Kolaborator:'}</span>
+                      <strong className="text-slate-800 min-w-0 [overflow-wrap:anywhere]">{item.collaborators}</strong>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-sm text-[#0056b3]">database</span>
+                      <span className="text-slate-600">{lang === 'en' ? 'Target:' : 'Sasaran:'}</span>
+                      <strong className="text-slate-800">{item.targetedParticipants}</strong>
+                      <span className="text-slate-400">•</span>
+                      <span className="font-mono text-slate-500">{item.duration}</span>
+                    </div>
+                  </div>
+
+                  <div className="p-3 bg-blue-50/60 rounded border border-blue-100/70 text-xs">
+                    <strong className="text-[#003366] block mb-0.5">{lang === 'en' ? 'Funding:' : 'Dana:'}</strong>
+                    <span className="text-slate-700">{item.funding}</span>
+                  </div>
+                  <div className="p-3 bg-amber-50 rounded border border-amber-200 text-xs text-amber-950">
                     {lang === 'en'
-                      ? item.status
-                      : (item.status === 'Completed' ? 'Selesai' : 'Sedang berjalan')}
+                      ? 'Current participant count awaiting Statistics Unit approval.'
+                      : 'Bilangan peserta semasa menunggu pengesahan Unit Statistik.'}
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0056b3] group-hover:text-[#003366]">
+                    <span>{lang === 'en' ? 'View full project profile' : 'Lihat profil penuh projek'}</span>
+                    <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
                   </span>
+                  <span className="material-symbols-outlined text-base text-slate-400">fact_check</span>
                 </div>
-
-                <h3 className="font-serif text-xl font-bold text-[#003366] leading-snug">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm text-[#54595F] leading-relaxed">
-                  {item.description}
-                </p>
-
-                <div className="bg-slate-50 p-3 rounded text-xs space-y-1.5 border border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-[#007bff]">person</span>
-                    <span className="text-slate-600">{lang === 'en' ? 'Collaborators:' : 'Kolaborator:'}</span>
-                    <strong className="text-slate-800">{item.collaborators}</strong>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-[#007bff]">database</span>
-                    <span className="text-slate-600">{lang === 'en' ? 'Target:' : 'Sasaran:'}</span>
-                    <strong className="text-slate-800">{item.targetedParticipants}</strong>
-                    <span className="text-slate-400">•</span>
-                    <span className="font-mono text-slate-500">{item.duration}</span>
-                  </div>
-                </div>
-
-                <div className="p-3 bg-blue-50/60 rounded border border-blue-100/70 text-xs">
-                  <strong className="text-[#003366] block mb-0.5">{lang === 'en' ? 'Funding:' : 'Dana:'}</strong>
-                  <span className="text-slate-700">{item.funding}</span>
-                </div>
-                <div className="p-3 bg-amber-50 rounded border border-amber-200 text-xs text-amber-950">
-                  {lang === 'en'
-                    ? 'Current participant count awaiting Statistics Unit approval.'
-                    : 'Bilangan peserta semasa menunggu pengesahan Unit Statistik.'}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007bff] group-hover:text-[#0056b3]">
-                  <span>{lang === 'en' ? 'View full project profile' : 'Lihat profil penuh projek'}</span>
-                  <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
-                </span>
-                <span className="material-symbols-outlined text-base text-slate-400">fact_check</span>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
 
           {filteredInitiatives.length === 0 && (
             <div className="md:col-span-2 rounded-xl border border-slate-200 bg-white p-10 text-center shadow-xs">
